@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
+import Itinerario_Card from "../components/Itinerario_Card.jsx";
 import Itinerario_Chip from "../components/Itinerario_Chip.jsx";
 
 export default function Itinerario() {
+    const { id } = useParams();
     const { state } = useLocation();
     const actividades = state?.actividades ?? [];
     const fechasUnicas = [...new Set(
@@ -17,18 +19,30 @@ export default function Itinerario() {
         if (ultimaFecha && hoy > ultimaFecha) return ultimaFecha;
         return hoy;
     });
+    const actividadesDelDia = actividades.filter(
+        actividad => actividad.fecha?.slice(0, 10) === fechaSeleccionada,
+    );
 
     return (
-        <div>
-            {fechasUnicas.map((fecha, indice) => (
-                <Itinerario_Chip
-                    key={fecha}
-                    fecha={fecha}
-                    setFechaSeleccionada={setFechaSeleccionada}
-                    diaViaje={indice + 1}
-                    seleccionado={fecha === fechaSeleccionada}
-                />
-            ))}
-        </div>
+        <>
+            <header>
+                <Link to={`/viaje/${id}`} state={{ actividades: state?.actividades }}>Tornar al viatge</Link>
+                <h1>{state?.destino ? `Itinerario - ${state.destino}` : "Itinerario"}</h1>
+            </header>
+            <main>
+                {fechasUnicas.map((fecha, indice) => (
+                    <Itinerario_Chip
+                        key={fecha}
+                        fecha={fecha}
+                        setFechaSeleccionada={setFechaSeleccionada}
+                        diaViaje={indice + 1}
+                        seleccionado={fecha === fechaSeleccionada}
+                    />
+                ))}
+                {actividadesDelDia.map(actividad => (
+                    <Itinerario_Card key={actividad.id} hora={actividad.hora} nombre={actividad.nombre} />
+                ))}
+            </main>
+        </>
     );
 }
