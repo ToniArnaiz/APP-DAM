@@ -47,7 +47,11 @@ export function Viaje() {
                                 state={{ actividades, destino: viaje.destino }}
                             />
                             <Viaje_Button titulo="Itinerari" url="itinerario" state={{ actividades, destino: viaje.destino }} />
-                            <Viaje_Button titulo="Despeses" url="gastos" />
+                            <Viaje_Button
+                                titulo="Despeses"
+                                url="gastos"
+                                state={{ gastos: viaje.gastos ?? [], destino: viaje.destino }}
+                            />
                         </nav>
                         <Viaje_Resum
                             actividades={actividades}
