@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import Itinerario_Card from "../components/Itinerario_Card.jsx";
 import Itinerario_Chip from "../components/Itinerario_Chip.jsx";
+import Itinerario_Ficha from "../components/Itinerario_Ficha.jsx";
 
 export default function Itinerario() {
     const { id } = useParams();
@@ -22,6 +23,16 @@ export default function Itinerario() {
     const actividadesDelDia = actividades.filter(
         actividad => actividad.fecha?.slice(0, 10) === fechaSeleccionada,
     );
+    const [isFichaOpen, setIsFichaOpen] = useState(false);
+    const [actividadSeleccionada, setActividadSeleccionada] = useState(null);
+
+    function abrirFicha(actividadId) {
+        const actividad = actividadesDelDia.find(item => item.id === actividadId);
+        if (!actividad) return;
+
+        setActividadSeleccionada(actividad);
+        setIsFichaOpen(true);
+    }
 
     return (
         <>
@@ -40,9 +51,20 @@ export default function Itinerario() {
                     />
                 ))}
                 {actividadesDelDia.map(actividad => (
-                    <Itinerario_Card key={actividad.id} hora={actividad.hora} nombre={actividad.nombre} />
+                    <Itinerario_Card
+                        key={actividad.id}
+                        hora={actividad.hora}
+                        nombre={actividad.nombre}
+                        onClick={() => abrirFicha(actividad.id)}
+                    />
                 ))}
             </main>
+            {isFichaOpen && actividadSeleccionada && (
+                <Itinerario_Ficha
+                    actividad={actividadSeleccionada}
+                    cerrarFicha={() => setIsFichaOpen(false)}
+                />
+            )}
         </>
     );
 }
