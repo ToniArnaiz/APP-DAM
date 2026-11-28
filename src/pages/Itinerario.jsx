@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
+import Itinerario_Chip from "../components/Itinerario_Chip.jsx";
 
 export default function Itinerario() {
     const { state } = useLocation();
@@ -18,6 +19,16 @@ export default function Itinerario() {
     });
 
     return (
-        <></>
+        <div>
+            {fechasUnicas.map((fecha, indice) => (
+                <Itinerario_Chip
+                    key={fecha}
+                    fecha={fecha}
+                    setFechaSeleccionada={setFechaSeleccionada}
+                    diaViaje={indice + 1}
+                    seleccionado={fecha === fechaSeleccionada}
+                />
+            ))}
+        </div>
     );
 }
