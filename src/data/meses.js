@@ -12,5 +12,5 @@ export const meses = {
     8: "Septiempre",
     9: "Octubre",
     10: "Noviembre",
-    11: "Dicciembre",
+    11: "Diciembre",
 };

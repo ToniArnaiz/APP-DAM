@@ -10,6 +10,7 @@ export function Viaje() {
     const { state } = useLocation();
     const [viaje, setViaje] = useState();
     const actividades = state?.actividades ?? viaje?.actividades ?? [];
+    const gastos = state?.gastos ?? viaje?.gastos ?? [];
 
     useEffect(() => {
         let activo = true;
@@ -46,12 +47,16 @@ export function Viaje() {
                                 url="actividades"
                                 state={{ actividades, destino: viaje.destino }}
                             />
-                            <Viaje_Button titulo="Itinerari" url="itinerario" />
-                            <Viaje_Button titulo="Despeses" url="gastos" />
+                            <Viaje_Button titulo="Itinerari" url="itinerario" state={{ actividades, destino: viaje.destino }} />
+                            <Viaje_Button
+                                titulo="Despeses"
+                                url="gastos"
+                                state={{ gastos, actividades, destino: viaje.destino }}
+                            />
                         </nav>
                         <Viaje_Resum
                             actividades={actividades}
-                            gastos={viaje.gastos}
+                            gastos={gastos}
                             presupuesto={viaje.presupuesto}
                         />
                     </>
