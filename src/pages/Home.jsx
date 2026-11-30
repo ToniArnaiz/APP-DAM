@@ -55,7 +55,7 @@ function Home() {
                                 />
                             ))
                         :
-                            <p>No hay viajes</p>
+                            <p className="empty-state">No hi ha viatges en aquesta categoria.</p>
                     }
                 </div>
             </main>

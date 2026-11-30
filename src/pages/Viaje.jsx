@@ -35,13 +35,14 @@ export function Viaje() {
                 titulo={viaje?.titulo ?? "Viatge"}
                 fecha_inicio={viaje?.fecha_inicio}
                 fecha_final={viaje?.fecha_final}
+                destino={viaje?.destino}
             />
-            <main>
-                {viaje === undefined && <p>Carregant el viatge…</p>}
-                {viaje === null && <p>No s'ha pogut carregar el viatge.</p>}
+            <main className="trip-main">
+                {viaje === undefined && <p className="status-message">Carregant el viatge…</p>}
+                {viaje === null && <p className="status-message status-message--error">No s'ha pogut carregar el viatge.</p>}
                 {viaje && (
                     <>
-                        <nav aria-label="Seccions del viatge">
+                        <nav className="trip-menu" aria-label="Seccions del viatge">
                             <Viaje_Button
                                 titulo="Activitats"
                                 url="actividades"

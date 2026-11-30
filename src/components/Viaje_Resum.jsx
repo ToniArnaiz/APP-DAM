@@ -27,23 +27,26 @@ export default function Viaje_Resum({ actividades, gastos, presupuesto }) {
         }
     }
 
-    const totalGastado = (gastos ?? []).reduce((total, gasto) => total + Number(gasto.precio), 0);
+    const totalGastado = (gastos ?? []).reduce((total, gasto) => total + Number(gasto.precio || 0), 0);
+    const limite = Number(presupuesto) || 0;
 
     return (
-        <section>
-            <h2>Resum</h2>
-            <h3>Pròxima activitat</h3>
-            {proximaActividad ? (
-                <p>
-                    {proximaActividad.nombre}{" · "}
-                    <time dateTime={new Date(horaProxima).toISOString()}>{formatoFecha.format(horaProxima)}</time>
-                </p>
-            ) : <p>No hi ha cap activitat pendent.</p>}
-
-            <h3>Despeses i pressupost</h3>
-            <p> Gastat {formatoImporte.format(totalGastado)} de {formatoImporte.format(presupuesto)}</p>
-
-
+        <section className="trip-summary surface-card" aria-label="Resum del viatge">
+            <h2>Resum del viatge</h2>
+            <div className="trip-summary__upcoming">
+                <h3>Pròxima activitat</h3>
+                {proximaActividad ? (
+                    <p>
+                        {proximaActividad.nombre}{" · "}
+                        <time dateTime={new Date(horaProxima).toISOString()}>{formatoFecha.format(horaProxima)}</time>
+                    </p>
+                ) : <p>No hi ha cap activitat pendent.</p>}
+            </div>
+            <div className="trip-summary__budget">
+                <h3>Despeses i pressupost</h3>
+                <p><strong>{formatoImporte.format(totalGastado)}</strong> de {formatoImporte.format(limite)}</p>
+                <progress value={Math.max(0, totalGastado)} max={Math.max(1, limite)} aria-label="Pressupost gastat" />
+            </div>
         </section>
     );
 }

@@ -11,10 +11,10 @@ export default function Itinerario_Ficha({ actividad, cerrarFicha }) {
                     <h2 id="ficha-actividad-titulo">{nombre}</h2>
                     <button type="button" className="modal-close" onClick={cerrarFicha} aria-label="Tancar fitxa">×</button>
                 </div>
-                {fecha && <p>Data <time dateTime={fecha}>{fecha}</time></p>}
-                {horaVisible && <p>Hora <time dateTime={horaVisible}>{horaVisible}</time></p>}
-                {descripcion && <p>{descripcion}</p>}
-                {precio != null && <p>Preu {formatoPrecio.format(precio)}</p>}
+                {fecha && <p className="detail-meta">Data <time dateTime={fecha}>{fecha}</time></p>}
+                {horaVisible && <p className="detail-meta">Hora <time dateTime={horaVisible}>{horaVisible}</time></p>}
+                {descripcion && <p className="detail-description">{descripcion}</p>}
+                {precio != null && <p className="detail-meta">Preu {formatoPrecio.format(precio)}</p>}
             </section>
         </div>
     );

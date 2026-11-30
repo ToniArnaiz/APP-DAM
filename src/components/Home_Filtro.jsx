@@ -1,16 +1,21 @@
-const opciones = ["Todos", "Pasados", "Futuros"];
+const opciones = [
+    { valor: "Todos", texto: "Tots" },
+    { valor: "Pasados", texto: "Passats" },
+    { valor: "Futuros", texto: "Futurs" },
+];
 
 export default function Home_Filtro({ filtro, onFiltroChange }) {
     return (
-        <div role="group" aria-label="Filtrar viajes">
-            {opciones.map(opcion => (
+        <div className="filter-tabs" role="group" aria-label="Filtrar viatges">
+            {opciones.map(({ valor, texto }) => (
                 <button
-                    key={opcion}
+                    key={valor}
+                    className={`filter-tab${filtro === valor ? " is-active" : ""}`}
                     type="button"
-                    aria-pressed={filtro === opcion}
-                    onClick={() => onFiltroChange(opcion)}
+                    aria-pressed={filtro === valor}
+                    onClick={() => onFiltroChange(valor)}
                 >
-                    {opcion}
+                    {texto}
                 </button>
             ))}
         </div>
