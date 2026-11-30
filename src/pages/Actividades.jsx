@@ -24,21 +24,23 @@ export default function Actividades() {
 
     return (
         <>
-            <header>
-                <Link to={`/viaje/${id}`} state={{ actividades }}>Tornar al viatge</Link>
-                <h1>{state?.destino ? `Actividades - ${state.destino}` : "Actividades"}</h1>
+            <header className="section-header">
+                <Link className="back-link" to={`/viaje/${id}`} state={{ actividades }} aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
+                <h1>{state?.destino ? `Activitats - ${state.destino}` : "Activitats"}</h1>
             </header>
-            <main>
+            <main className="section-main">
                 <button type="button" className="btn-add-travel" onClick={() => setIsFormOpen(true)}>
                     Nova activitat
                 </button>
-                {actividades?.length ? actividades.map(actividad => (
-                    <Actividades_Card
-                        key={actividad.id}
-                        actividad={actividad}
-                        eliminarActividad={eliminarActividad}
-                    />
-                )) : <p>Aquest viatge encara no té activitats.</p>}
+                <div className="section-scroll item-list" role="region" aria-label="Llista d'activitats" tabIndex={0}>
+                    {actividades?.length ? actividades.map(actividad => (
+                        <Actividades_Card
+                            key={actividad.id}
+                            actividad={actividad}
+                            eliminarActividad={eliminarActividad}
+                        />
+                    )) : <p className="empty-state">Aquest viatge encara no té activitats.</p>}
+                </div>
             </main>
             {is_form_open && (
                 <Actividades_Form

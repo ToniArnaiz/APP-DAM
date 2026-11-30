@@ -36,28 +36,32 @@ export default function Itinerario() {
 
     return (
         <>
-            <header>
-                <Link to={`/viaje/${id}`} state={{ actividades: state?.actividades }}>Tornar al viatge</Link>
-                <h1>{state?.destino ? `Itinerario - ${state.destino}` : "Itinerario"}</h1>
+            <header className="section-header">
+                <Link className="back-link" to={`/viaje/${id}`} state={{ actividades: state?.actividades }} aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
+                <h1>{state?.destino ? `Itinerari - ${state.destino}` : "Itinerari"}</h1>
             </header>
-            <main>
-                {fechasUnicas.map((fecha, indice) => (
-                    <Itinerario_Chip
-                        key={fecha}
-                        fecha={fecha}
-                        setFechaSeleccionada={setFechaSeleccionada}
-                        diaViaje={indice + 1}
-                        seleccionado={fecha === fechaSeleccionada}
-                    />
-                ))}
-                {actividadesDelDia.map(actividad => (
-                    <Itinerario_Card
-                        key={actividad.id}
-                        hora={actividad.hora}
-                        nombre={actividad.nombre}
-                        onClick={() => abrirFicha(actividad.id)}
-                    />
-                ))}
+            <main className="section-main">
+                <div className="day-strip" role="group" aria-label="Dies del viatge">
+                    {fechasUnicas.map((fecha, indice) => (
+                        <Itinerario_Chip
+                            key={fecha}
+                            fecha={fecha}
+                            setFechaSeleccionada={setFechaSeleccionada}
+                            diaViaje={indice + 1}
+                            seleccionado={fecha === fechaSeleccionada}
+                        />
+                    ))}
+                </div>
+                <div className="section-scroll timeline" role="region" aria-label="Activitats del dia" tabIndex={0}>
+                    {actividadesDelDia.length ? actividadesDelDia.map(actividad => (
+                        <Itinerario_Card
+                            key={actividad.id}
+                            hora={actividad.hora}
+                            nombre={actividad.nombre}
+                            onClick={() => abrirFicha(actividad.id)}
+                        />
+                    )) : <p className="empty-state">No hi ha activitats programades per a aquest dia.</p>}
+                </div>
             </main>
             {isFichaOpen && actividadSeleccionada && (
                 <Itinerario_Ficha
