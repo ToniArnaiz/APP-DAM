@@ -5,6 +5,7 @@ import Home from "./pages/Home.jsx";
 import Actividades from "./pages/Actividades.jsx";
 import Gastos from "./pages/Gastos.jsx";
 import Itinerario from "./pages/Itinerario.jsx";
+import NoEncontrada from "./pages/NoEncontrada.jsx";
 import { Viaje } from "./pages/Viaje.jsx";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
           <Route path="viaje/:id/actividades" element={<Actividades />} />
           <Route path="viaje/:id/itinerario" element={<Itinerario />} />
           <Route path="viaje/:id/gastos" element={<Gastos />} />
+          <Route path="*" element={<NoEncontrada />} />
         </Route>
       </Routes>
     </BrowserRouter>

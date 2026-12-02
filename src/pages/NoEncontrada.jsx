@@ -1,0 +1,13 @@
+import { Link } from "react-router-dom";
+
+export default function NoEncontrada() {
+    return (
+        <main className="not-found">
+            <h1>404 · Pàgina no trobada</h1>
+            <p>Aquesta adreça no correspon a cap pàgina de Vianda.</p>
+            <Link className="primary-button" to="/">
+                Torna a l’inici
+            </Link>
+        </main>
+    );
+}

@@ -84,6 +84,27 @@ img { max-width: 100%; }
   padding: 12px 24px 24px;
 }
 .home-heading { margin: 12px 0 21px; }
+.not-found {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  overflow: auto;
+  text-align: center;
+}
+.not-found h1 {
+  margin: 0;
+  color: var(--color-primary-dark);
+  font-size: clamp(24px, 6vw, 32px);
+}
+.not-found p {
+  margin: 0;
+  color: var(--color-muted);
+}
+.not-found a { text-decoration: none; }
+.not-found a:focus-visible { outline: 3px solid #8cdae7; outline-offset: 3px; }
 .eyebrow {
   margin: 0 0 5px;
   color: var(--color-primary);
