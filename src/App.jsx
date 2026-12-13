@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Layout from "./components/Layout.jsx";
+import ViajeProvider from "./context/ViajeProvider.jsx";
 import Home from "./pages/Home.jsx";
 import Actividades from "./pages/Actividades.jsx";
 import Gastos from "./pages/Gastos.jsx";
@@ -14,10 +15,12 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="viaje/:id" element={<Viaje />} />
-          <Route path="viaje/:id/actividades" element={<Actividades />} />
-          <Route path="viaje/:id/itinerario" element={<Itinerario />} />
-          <Route path="viaje/:id/gastos" element={<Gastos />} />
+          <Route path="viaje/:id" element={<ViajeProvider />}>
+            <Route index element={<Viaje />} />
+            <Route path="actividades" element={<Actividades />} />
+            <Route path="itinerario" element={<Itinerario />} />
+            <Route path="gastos" element={<Gastos />} />
+          </Route>
           <Route path="*" element={<NoEncontrada />} />
         </Route>
       </Routes>

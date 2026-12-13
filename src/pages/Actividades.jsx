@@ -1,19 +1,17 @@
-import { useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { useContext, useState } from "react";
+import { Link } from "react-router-dom";
+import { ViajeContext } from "../context/ViajeContext.js";
 import Actividades_Card from "../components/Actividades_Card.jsx";
 import Actividades_Form from "../components/Actividades_Form.jsx";
 
 export default function Actividades() {
-    const { id } = useParams();
-    const { state } = useLocation();
-    const [actividades, setActividades] = useState(() => state?.actividades);
+    const { viaje, actividades, setActividades } = useContext(ViajeContext);
     const [is_form_open, setIsFormOpen] = useState(false);
 
     function agregarActividad(actividad) {
         setActividades(lista => {
-            const actuales = lista ?? [];
-            const ultimoId = actuales.reduce((maximo, item) => Math.max(maximo, Number(item.id) || 0), 0);
-            return [...actuales, { ...actividad, id: ultimoId + 1 }];
+            const ultimoId = lista.reduce((maximo, item) => Math.max(maximo, Number(item.id) || 0), 0);
+            return [...lista, { ...actividad, id: ultimoId + 1 }];
         });
         setIsFormOpen(false);
     }
@@ -25,15 +23,15 @@ export default function Actividades() {
     return (
         <>
             <header className="section-header">
-                <Link className="back-link" to={`/viaje/${id}`} state={{ actividades }} aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
-                <h1>{state?.destino ? `Activitats - ${state.destino}` : "Activitats"}</h1>
+                <Link className="back-link" to=".." aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
+                <h1>{viaje.destino ? `Activitats - ${viaje.destino}` : "Activitats"}</h1>
             </header>
             <main className="section-main">
                 <button type="button" className="btn-add-travel" onClick={() => setIsFormOpen(true)}>
                     Nova activitat
                 </button>
                 <div className="section-scroll item-list" role="region" aria-label="Llista d'activitats" tabIndex={0}>
-                    {actividades?.length ? actividades.map(actividad => (
+                    {actividades.length ? actividades.map(actividad => (
                         <Actividades_Card
                             key={actividad.id}
                             actividad={actividad}
