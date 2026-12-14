@@ -277,7 +277,7 @@ img { max-width: 100%; }
 .modal-eyebrow { margin: 0 0 6px; font-size: 10px; letter-spacing: .12em; color: var(--color-primary); font-weight: 800; }
 .modal-heading h2 { margin: 0; color: var(--color-text); font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.04em; }
 .modal-close { flex: none; display: grid; place-items: center; width: 33px; height: 33px; border: 0; border-radius: 9px; background: #eef5f7; color: #40515c; font-size: 25px; line-height: 1; }
-.form-add-viaje { display: grid; gap: 15px; }
+.form-add-viaje, .form-perfil { display: grid; gap: 15px; }
 .form-input { display: flex; flex-direction: column; gap: 7px; min-width: 0; color: #35444f; font-size: 13px; font-weight: 700; }
 .form-input input {
   display: block;

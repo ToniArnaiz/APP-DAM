@@ -1,0 +1,17 @@
+export const monedas = [
+    { codigo: "EUR", nombre: "Euro", simbolo: "€" },
+    { codigo: "USD", nombre: "Dòlar dels Estats Units", simbolo: "$" },
+    { codigo: "GBP", nombre: "Lliura esterlina", simbolo: "£" },
+    { codigo: "JPY", nombre: "Ien japonès", simbolo: "¥" },
+    { codigo: "CHF", nombre: "Franc suís", simbolo: "Fr." },
+    { codigo: "CAD", nombre: "Dòlar canadenc", simbolo: "CA$" },
+    { codigo: "AUD", nombre: "Dòlar australià", simbolo: "A$" },
+    { codigo: "MXN", nombre: "Peso mexicà", simbolo: "MX$" },
+    { codigo: "ARS", nombre: "Peso argentí", simbolo: "AR$" },
+    { codigo: "BRL", nombre: "Real brasiler", simbolo: "R$" },
+    { codigo: "CNY", nombre: "Iuan xinès", simbolo: "CN¥" },
+    { codigo: "INR", nombre: "Rupia índia", simbolo: "₹" },
+    { codigo: "KRW", nombre: "Won sud-coreà", simbolo: "₩" },
+    { codigo: "ZAR", nombre: "Rand sud-africà", simbolo: "R" },
+    { codigo: "TRY", nombre: "Lira turca", simbolo: "₺" },
+];
