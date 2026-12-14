@@ -1,6 +1,5 @@
-const formatoPrecio = new Intl.NumberFormat("ca-ES", { style: "currency", currency: "EUR" });
-
-export default function Actividades_Card({ actividad, eliminarActividad }) {
+import { formatearImporte } from "../utils/formatearImporte.js";
+export default function Actividades_Card({ simbolo, actividad, eliminarActividad }) {
     const { id, nombre, fecha, hora, descripcion, precio } = actividad;
     const horaVisible = hora?.split("T").at(-1)?.slice(0, 5);
 
@@ -15,7 +14,7 @@ export default function Actividades_Card({ actividad, eliminarActividad }) {
                 </p>
             )}
             {descripcion && <p className="activity-card__description">{descripcion}</p>}
-            {precio != null && <p className="activity-card__price">{formatoPrecio.format(precio)}</p>}
+            {precio != null && <p className="activity-card__price">{formatearImporte(precio, simbolo)}</p>}
             <button className="item-delete" type="button" onClick={() => eliminarActividad(id)} aria-label={`Eliminar ${nombre}`}>
                 Eliminar
             </button>

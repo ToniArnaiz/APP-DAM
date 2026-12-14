@@ -6,7 +6,7 @@ import usePerfil from "../hooks/usePerfil.js";
 import Home_Filtro from "../components/Home_Filtro.jsx";
 
 function Home() {
-    const { perfil } = usePerfil();
+    const { perfil, simbolo } = usePerfil();
     const {
         viajesFiltrados,
         filtro,
@@ -69,6 +69,7 @@ function Home() {
 
             {isViaje_Form_open && (
                 <Home_Form
+                    simbolo={simbolo}
                     add_viaje={add_viaje}
                     setIsViaje_FormOpen={setIsViaje_FormOpen}
                 />

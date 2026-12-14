@@ -41,5 +41,6 @@ export default function usePerfil() {
         }
     }
 
-    return { perfil, mensaje, cambiarCampo, guardarPerfil };
+    const simbolo = monedas.find((opcion) => opcion.codigo === perfil.moneda).simbolo;
+    return { perfil, simbolo, mensaje, cambiarCampo, guardarPerfil };
 }
