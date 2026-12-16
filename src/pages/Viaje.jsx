@@ -1,3 +1,4 @@
+import usePerfil from "../hooks/usePerfil.js";
 import { useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import Viaje_Header from "../components/Viaje_Header.jsx";
@@ -6,6 +7,7 @@ import Viaje_Resum from "../components/Viaje_Resum.jsx";
 import { fetch_viaje_by_id } from "../utils/api_fetch.js";
 
 export function Viaje() {
+    const { simbolo } = usePerfil();
     const { id } = useParams();
     const { state } = useLocation();
     const [viaje, setViaje] = useState();
@@ -52,10 +54,12 @@ export function Viaje() {
                             <Viaje_Button
                                 titulo="Despeses"
                                 url="gastos"
+                                simbolo={simbolo}
                                 state={{ gastos, actividades, destino: viaje.destino }}
                             />
                         </nav>
                         <Viaje_Resum
+                            simbolo={simbolo}
                             actividades={actividades}
                             gastos={gastos}
                             presupuesto={viaje.presupuesto}

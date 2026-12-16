@@ -1,3 +1,4 @@
+import usePerfil from "../hooks/usePerfil.js";
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import Itinerario_Card from "../components/Itinerario_Card.jsx";
@@ -5,6 +6,7 @@ import Itinerario_Chip from "../components/Itinerario_Chip.jsx";
 import Itinerario_Ficha from "../components/Itinerario_Ficha.jsx";
 
 export default function Itinerario() {
+    const { simbolo } = usePerfil();
     const { id } = useParams();
     const { state } = useLocation();
     const actividades = state?.actividades ?? [];
@@ -65,6 +67,7 @@ export default function Itinerario() {
             </main>
             {isFichaOpen && actividadSeleccionada && (
                 <Itinerario_Ficha
+                    simbolo={simbolo}
                     actividad={actividadSeleccionada}
                     cerrarFicha={() => setIsFichaOpen(false)}
                 />

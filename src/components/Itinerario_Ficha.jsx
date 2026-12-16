@@ -1,6 +1,5 @@
-const formatoPrecio = new Intl.NumberFormat("ca-ES", { style: "currency", currency: "EUR" });
-
-export default function Itinerario_Ficha({ actividad, cerrarFicha }) {
+import { formatearImporte } from "../utils/formatearImporte.js";
+export default function Itinerario_Ficha({ simbolo, actividad, cerrarFicha }) {
     const { nombre, fecha, hora, descripcion, precio } = actividad;
     const horaVisible = hora?.split("T").at(-1)?.slice(0, 5);
 
@@ -14,7 +13,7 @@ export default function Itinerario_Ficha({ actividad, cerrarFicha }) {
                 {fecha && <p className="detail-meta">Data <time dateTime={fecha}>{fecha}</time></p>}
                 {horaVisible && <p className="detail-meta">Hora <time dateTime={horaVisible}>{horaVisible}</time></p>}
                 {descripcion && <p className="detail-description">{descripcion}</p>}
-                {precio != null && <p className="detail-meta">Preu {formatoPrecio.format(precio)}</p>}
+                {precio != null && <p className="detail-meta">Preu {formatearImporte(precio, simbolo)}</p>}
             </section>
         </div>
     );

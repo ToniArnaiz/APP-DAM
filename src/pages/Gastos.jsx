@@ -1,11 +1,12 @@
+import { formatearImporte } from "../utils/formatearImporte.js";
+import usePerfil from "../hooks/usePerfil.js";
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import Gastos_Card from "../components/Gastos_Card.jsx";
 import Gastos_Form from "../components/Gastos_Form.jsx";
 
-const formatoPrecio = new Intl.NumberFormat("ca-ES", { style: "currency", currency: "EUR" });
-
 export default function Gastos() {
+    const { simbolo } = usePerfil();
     const { id } = useParams();
     const { state } = useLocation();
     const [gastos, setGastos] = useState(() => state?.gastos ?? []);
@@ -36,16 +37,16 @@ export default function Gastos() {
                 </button>
                 <div className="expenses-total surface-card" aria-label="Total de despeses">
                     <span>Total gastat</span>
-                    <strong>{formatoPrecio.format(totalGastado)}</strong>
+                    <strong>{formatearImporte(totalGastado, simbolo)}</strong>
                 </div>
                 <div className="section-scroll item-list" role="region" aria-label="Llista de despeses" tabIndex={0}>
                     {gastos.length ? gastos.map(gasto => (
-                        <Gastos_Card key={gasto.id} gasto={gasto} eliminarGasto={eliminarGasto} />
+                        <Gastos_Card simbolo={simbolo} key={gasto.id} gasto={gasto} eliminarGasto={eliminarGasto} />
                     )) : <p className="empty-state">Aquest viatge encara no té despeses.</p>}
                 </div>
             </main>
             {isFormOpen && (
-                <Gastos_Form agregarGasto={agregarGasto} cerrarFormulario={() => setIsFormOpen(false)} />
+                <Gastos_Form simbolo={simbolo} agregarGasto={agregarGasto} cerrarFormulario={() => setIsFormOpen(false)} />
             )}
         </>
     );

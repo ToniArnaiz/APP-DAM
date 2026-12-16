@@ -1,6 +1,6 @@
 import { tiposGasto } from "../data/tiposGasto.js";
 
-export default function Gastos_Form({ agregarGasto, cerrarFormulario }) {
+export default function Gastos_Form({ simbolo, agregarGasto, cerrarFormulario }) {
     function enviarFormulario(event) {
         event.preventDefault();
         const datos = new FormData(event.currentTarget);
@@ -25,7 +25,7 @@ export default function Gastos_Form({ agregarGasto, cerrarFormulario }) {
                 </div>
                 <form className="form-add-viaje" onSubmit={enviarFormulario}>
                     <label className="form-input">Nom<input name="nombre" required /></label>
-                    <label className="form-input">Import (€)<input name="precio" type="number" min="0" step="0.01" required /></label>
+                    <label className="form-input">Import ({simbolo})<input name="precio" type="number" min="0" step="0.01" required /></label>
                     <label className="form-input">
                         Tipus
                         <select name="tipo" defaultValue="" required>

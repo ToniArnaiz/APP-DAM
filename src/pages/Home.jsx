@@ -2,9 +2,11 @@ import { Home_Card } from "../components/Home_Card.jsx";
 import Home_Form from "../components/Home_Form.jsx";
 import profile from "../assets/profile.png";
 import useHome from "../hooks/useHome.js";
+import usePerfil from "../hooks/usePerfil.js";
 import Home_Filtro from "../components/Home_Filtro.jsx";
 
 function Home() {
+    const { perfil, simbolo } = usePerfil();
     const {
         viajesFiltrados,
         filtro,
@@ -19,7 +21,12 @@ function Home() {
         <>
             <header className="home-header">
                 <span className="brand-name">Vianda<span className="brand-dot">.</span></span>
-                <img src={profile} alt="Imatge de perfil" className="profile-image" />
+                <div className="home-profile">
+                    {perfil.usuario.trim() && (
+                        <span className="home-username">{perfil.usuario}</span>
+                    )}
+                    <img src={profile} alt="Imatge de perfil" className="profile-image" />
+                </div>
             </header>
 
             <main className="home-main">
@@ -62,6 +69,7 @@ function Home() {
 
             {isViaje_Form_open && (
                 <Home_Form
+                    simbolo={simbolo}
                     add_viaje={add_viaje}
                     setIsViaje_FormOpen={setIsViaje_FormOpen}
                 />

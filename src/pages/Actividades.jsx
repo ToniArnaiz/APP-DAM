@@ -1,9 +1,11 @@
+import usePerfil from "../hooks/usePerfil.js";
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import Actividades_Card from "../components/Actividades_Card.jsx";
 import Actividades_Form from "../components/Actividades_Form.jsx";
 
 export default function Actividades() {
+    const { simbolo } = usePerfil();
     const { id } = useParams();
     const { state } = useLocation();
     const [actividades, setActividades] = useState(() => state?.actividades);
@@ -35,6 +37,7 @@ export default function Actividades() {
                 <div className="section-scroll item-list" role="region" aria-label="Llista d'activitats" tabIndex={0}>
                     {actividades?.length ? actividades.map(actividad => (
                         <Actividades_Card
+                            simbolo={simbolo}
                             key={actividad.id}
                             actividad={actividad}
                             eliminarActividad={eliminarActividad}
