@@ -1,26 +1,27 @@
+import styles from './Home_Card.module.css';
 import { Link } from "react-router-dom";
 import { rango_fechas } from "../utils/rango_fechas.js";
 
 export function Home_Card({ viaje, delete_viaje }) {
     return (
-        <article className="travel-card" data-destination={viaje.destino}>
+        <article className={styles["travel-card"]} data-destination={viaje.destino}>
             <Link
                 to={`/viaje/${viaje.id}`}
-                className="travel-card__link"
+                className={styles["travel-card__link"]}
                 aria-label={`Veure el viatge: ${viaje.titulo}`}
             >
-                <span className="travel-card__image">
-                    <span className="travel-card__photo-caption" aria-hidden="true">{viaje.destino}</span>
+                <span className={styles["travel-card__image"]}>
+                    <span className={styles["travel-card__photo-caption"]} aria-hidden="true">{viaje.destino}</span>
                 </span>
-                <span className="travel-card__details">
-                    <span className="travel-card__title">{viaje.titulo}</span>
-                    <span className="travel-card__dates">{rango_fechas(viaje)}</span>
+                <span className={styles["travel-card__details"]}>
+                    <span className={styles["travel-card__title"]}>{viaje.titulo}</span>
+                    <span className={styles["travel-card__dates"]}>{rango_fechas(viaje)}</span>
                 </span>
             </Link>
             <button
                 type="button"
                 onClick={delete_viaje}
-                className="travel-card__delete"
+                className={styles["travel-card__delete"]}
                 aria-label={`Eliminar el viatge ${viaje.titulo}`}
                 title="Eliminar viatge"
             >
