@@ -1,0 +1,144 @@
+/* Vianda — estils compartits de pagina. */
+.home-main {
+display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 24px 24px;
+}
+
+.home-heading {
+margin: 12px 0 21px;
+}
+
+.eyebrow {
+margin: 0 0 5px;
+  color: var(--color-primary);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .10em;
+}
+
+.home-title {
+margin: 0;
+  color: #17222c;
+  font-size: clamp(26px, 7vw, 33px);
+  line-height: 1.17;
+  letter-spacing: -.055em;
+  font-weight: 800;
+}
+
+@media (max-width: 380px) {
+.home-main {
+padding: 8px 18px 20px;
+}
+}
+
+.home-main {
+padding-bottom: 12px;
+}
+
+.section-header {
+flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 111px;
+  padding: 36px 22px 20px;
+  background: linear-gradient(118deg, #11709c, #1cb4b7);
+  color: #fff;
+}
+
+.section-header h1 {
+flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(17px, 4.7vw, 21px);
+  line-height: 1.26;
+  letter-spacing: -.03em;
+  font-weight: 730;
+  overflow-wrap: anywhere;
+}
+
+.section-header a {
+flex: 0 0 38px;
+}
+
+.section-main {
+display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 19px 17px 14px;
+  background: #f7fbfc;
+}
+
+.section-main > button:first-child {
+min-height: 48px;
+  margin: 0 0 4px;
+  flex: 0 0 auto;
+  font-size: 14px;
+}
+
+.section-scroll {
+min-height: 0;
+  flex: 1 1 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #bed6db transparent;
+  overscroll-behavior-y: contain;
+}
+
+.section-scroll:focus-visible {
+outline: 3px solid #8cdae7; outline-offset: -3px; border-radius: 10px;
+}
+
+.item-list {
+display: flex; flex-direction: column; gap: 12px; padding: 3px 3px 16px;
+}
+
+.empty-state {
+margin: 8px 0;
+  padding: 22px 19px;
+  border: 1px dashed #c9dade;
+  border-radius: 13px;
+  background: #f3f9fa;
+  color: #586d78;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.status-message {
+margin: 8px 0;
+  padding: 22px 19px;
+  border: 1px dashed #c9dade;
+  border-radius: 13px;
+  background: #f3f9fa;
+  color: #586d78;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.status-message--error {
+color: #a53d42; border-color: #f0c4c6; background: #fff5f5;
+}
+
+@media (max-width: 380px) {
+.section-header {
+min-height: 99px; padding: 24px 16px 15px;
+}
+}
+
+@media (max-width: 380px) {
+.section-main {
+padding: 14px 12px 12px;
+}
+}

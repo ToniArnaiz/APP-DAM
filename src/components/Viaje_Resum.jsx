@@ -1,3 +1,4 @@
+import sharedStyles from "./Shared.module.css";
 import styles from "./Viaje_Resum.module.css";
 import { formatearImporte } from "../utils/formatearImporte.js";
 import { useEffect, useState } from "react";
@@ -32,7 +33,7 @@ export default function Viaje_Resum({ simbolo, actividades, gastos, presupuesto 
     const limite = Number(presupuesto) || 0;
 
     return (
-        <section className={[styles["trip-summary"], "surface-card"].join(" ")} aria-label="Resum del viatge">
+        <section className={[styles["trip-summary"], sharedStyles["surface-card"]].join(" ")} aria-label="Resum del viatge">
             <h2>Resum del viatge</h2>
             <div className={styles["trip-summary__upcoming"]}>
                 <h3>Pròxima activitat</h3>

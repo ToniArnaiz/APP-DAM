@@ -1,3 +1,4 @@
+import pageStyles from "./PageShared.module.css";
 import formStyles from "../components/FormShared.module.css";
 import styles from "./Perfil.module.css";
 import usePerfil from "../hooks/usePerfil.js";
@@ -7,10 +8,10 @@ export default function Perfil() {
     const { perfil, mensaje, cambiarCampo, guardarPerfil } = usePerfil();
 
     return (
-        <main className={"home-main"}>
-            <div className={"home-heading"}>
-                <p className={"eyebrow"}>Dades personals</p>
-                <h1 className={"home-title"}>El meu perfil</h1>
+        <main className={pageStyles["home-main"]}>
+            <div className={pageStyles["home-heading"]}>
+                <p className={pageStyles["eyebrow"]}>Dades personals</p>
+                <h1 className={pageStyles["home-title"]}>El meu perfil</h1>
             </div>
             <form className={styles["form-perfil"]} onSubmit={guardarPerfil}>
                 <label className={formStyles["form-input"]}>

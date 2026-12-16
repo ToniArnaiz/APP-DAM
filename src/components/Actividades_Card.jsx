@@ -1,3 +1,4 @@
+import sharedStyles from "./Shared.module.css";
 import styles from "./Actividades_Card.module.css";
 import { formatearImporte } from "../utils/formatearImporte.js";
 export default function Actividades_Card({ simbolo, actividad, eliminarActividad }) {
@@ -5,7 +6,7 @@ export default function Actividades_Card({ simbolo, actividad, eliminarActividad
     const horaVisible = hora?.split("T").at(-1)?.slice(0, 5);
 
     return (
-        <article className={[styles["activity-card"], "surface-card"].join(" ")}>
+        <article className={[styles["activity-card"], sharedStyles["surface-card"]].join(" ")}>
             <h2 className={styles["activity-card__title"]}>{nombre}</h2>
             {(fecha || horaVisible) && (
                 <p className={styles["activity-card__meta"]}>
@@ -16,7 +17,7 @@ export default function Actividades_Card({ simbolo, actividad, eliminarActividad
             )}
             {descripcion && <p className={styles["activity-card__description"]}>{descripcion}</p>}
             {precio != null && <p className={styles["activity-card__price"]}>{formatearImporte(precio, simbolo)}</p>}
-            <button className={"item-delete"} type="button" onClick={() => eliminarActividad(id)} aria-label={`Eliminar ${nombre}`}>
+            <button className={sharedStyles["item-delete"]} type="button" onClick={() => eliminarActividad(id)} aria-label={`Eliminar ${nombre}`}>
                 Eliminar
             </button>
         </article>

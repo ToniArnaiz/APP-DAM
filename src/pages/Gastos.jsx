@@ -1,3 +1,5 @@
+import pageStyles from "./PageShared.module.css";
+import sharedStyles from "../components/Shared.module.css";
 import styles from "./Gastos.module.css";
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
@@ -27,22 +29,22 @@ export default function Gastos() {
 
     return (
         <>
-            <header className={"section-header"}>
-                <Link className={"back-link"} to=".." aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
+            <header className={pageStyles["section-header"]}>
+                <Link className={sharedStyles["back-link"]} to=".." aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
                 <h1>{viaje.destino ? `Despeses - ${viaje.destino}` : "Despeses"}</h1>
             </header>
-            <main className={"section-main"}>
-                <button type="button" className={"btn-add-travel"} onClick={() => setIsFormOpen(true)}>
+            <main className={pageStyles["section-main"]}>
+                <button type="button" className={sharedStyles["btn-add-travel"]} onClick={() => setIsFormOpen(true)}>
                     Nova despesa
                 </button>
-                <div className={[styles["expenses-total"], "surface-card"].join(" ")} aria-label="Total de despeses">
+                <div className={[styles["expenses-total"], sharedStyles["surface-card"]].join(" ")} aria-label="Total de despeses">
                     <span>Total gastat</span>
                     <strong>{formatearImporte(totalGastado, simbolo)}</strong>
                 </div>
-                <div className={["section-scroll", "item-list"].join(" ")} role="region" aria-label="Llista de despeses" tabIndex={0}>
+                <div className={[pageStyles["section-scroll"], pageStyles["item-list"]].join(" ")} role="region" aria-label="Llista de despeses" tabIndex={0}>
                     {gastos.length ? gastos.map(gasto => (
                         <Gastos_Card simbolo={simbolo} key={gasto.id} gasto={gasto} eliminarGasto={eliminarGasto} />
-                    )) : <p className={"empty-state"}>Aquest viatge encara no té despeses.</p>}
+                    )) : <p className={pageStyles["empty-state"]}>Aquest viatge encara no té despeses.</p>}
                 </div>
             </main>
             {isFormOpen && (

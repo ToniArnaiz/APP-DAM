@@ -1,3 +1,5 @@
+import pageStyles from "./PageShared.module.css";
+import sharedStyles from "../components/Shared.module.css";
 import styles from "./Home.module.css";
 import { Home_Card } from "../components/Home_Card.jsx";
 import Home_Form from "../components/Home_Form.jsx";
@@ -30,18 +32,18 @@ function Home() {
                 </div>
             </header>
 
-            <main className={"home-main"}>
-                <div className={"home-heading"}>
-                    <p className={"eyebrow"}>Organitza la teva pròxima aventura</p>
-                    <h1 className={"home-title"}>Els meus viatges</h1>
+            <main className={pageStyles["home-main"]}>
+                <div className={pageStyles["home-heading"]}>
+                    <p className={pageStyles["eyebrow"]}>Organitza la teva pròxima aventura</p>
+                    <h1 className={pageStyles["home-title"]}>Els meus viatges</h1>
                 </div>
 
                 <button
                     type="button"
                     onClick={() => setIsViaje_FormOpen(true)}
-                    className={"btn-add-travel"}
+                    className={sharedStyles["btn-add-travel"]}
                 >
-                    <span className={"btn-add-travel__plus"} aria-hidden="true">+</span>
+                    <span className={sharedStyles["btn-add-travel__plus"]} aria-hidden="true">+</span>
                     Nou viatge
                 </button>
 
@@ -63,7 +65,7 @@ function Home() {
                                 />
                             ))
                         :
-                            <p className={"empty-state"}>No hi ha viatges en aquesta categoria.</p>
+                            <p className={pageStyles["empty-state"]}>No hi ha viatges en aquesta categoria.</p>
                     }
                 </div>
             </main>

@@ -80,3 +80,10 @@
   width: 100%;
   min-width: 0;
 }
+
+/* Vianda — media responsiva targetes. */
+@media (max-width: 380px) {
+.travel-card__image {
+height: 136px;
+}
+}

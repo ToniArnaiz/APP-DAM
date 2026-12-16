@@ -1,3 +1,5 @@
+import pageStyles from "./PageShared.module.css";
+import sharedStyles from "../components/Shared.module.css";
 import styles from "./Itinerario.module.css";
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
@@ -38,11 +40,11 @@ export default function Itinerario() {
 
     return (
         <>
-            <header className={"section-header"}>
-                <Link className={"back-link"} to=".." aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
+            <header className={pageStyles["section-header"]}>
+                <Link className={sharedStyles["back-link"]} to=".." aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
                 <h1>{viaje.destino ? `Itinerari - ${viaje.destino}` : "Itinerari"}</h1>
             </header>
-            <main className={"section-main"}>
+            <main className={pageStyles["section-main"]}>
                 <div className={styles["day-strip"]} role="group" aria-label="Dies del viatge">
                     {fechasUnicas.map((fecha, indice) => (
                         <Itinerario_Chip
@@ -54,7 +56,7 @@ export default function Itinerario() {
                         />
                     ))}
                 </div>
-                <div className={["section-scroll", styles["timeline"]].join(" ")} role="region" aria-label="Activitats del dia" tabIndex={0}>
+                <div className={[pageStyles["section-scroll"], styles["timeline"]].join(" ")} role="region" aria-label="Activitats del dia" tabIndex={0}>
                     {actividadesDelDia.length ? actividadesDelDia.map(actividad => (
                         <Itinerario_Card
                             key={actividad.id}
@@ -62,7 +64,7 @@ export default function Itinerario() {
                             nombre={actividad.nombre}
                             onClick={() => abrirFicha(actividad.id)}
                         />
-                    )) : <p className={"empty-state"}>No hi ha activitats programades per a aquest dia.</p>}
+                    )) : <p className={pageStyles["empty-state"]}>No hi ha activitats programades per a aquest dia.</p>}
                 </div>
             </main>
             {isFichaOpen && actividadSeleccionada && (

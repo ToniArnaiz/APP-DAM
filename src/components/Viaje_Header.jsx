@@ -1,3 +1,4 @@
+import sharedStyles from "./Shared.module.css";
 import styles from "./Viaje_Header.module.css";
 import { Link } from "react-router-dom";
 import { rango_fechas } from "../utils/rango_fechas.js";
@@ -5,7 +6,7 @@ import { rango_fechas } from "../utils/rango_fechas.js";
 export default function Viaje_Header({ titulo, fecha_inicio, fecha_final, destino }) {
     return (
         <header className={styles["trip-hero"]} data-destination={destino ?? ""}>
-            <Link to="/" className={["back-link", "back-link--on-image"].join(" ")} aria-label="Tornar a l'inici">
+            <Link to="/" className={[sharedStyles["back-link"], sharedStyles["back-link--on-image"]].join(" ")} aria-label="Tornar a l'inici">
                 <span aria-hidden="true">‹</span>
             </Link>
             <div className={styles["trip-hero__content"]}>
