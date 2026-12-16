@@ -1,3 +1,4 @@
+import styles from "./Viaje.module.css";
 import { useContext } from "react";
 import { ViajeContext } from "../context/ViajeContext.js";
 import usePerfil from "../hooks/usePerfil.js";
@@ -19,8 +20,8 @@ export function Viaje() {
                 fecha_final={viaje.fecha_final}
                 destino={viaje.destino}
             />
-            <main className="trip-main">
-                <nav className="trip-menu" aria-label="Seccions del viatge">
+            <main className={styles["trip-main"]}>
+                <nav className={styles["trip-menu"]} aria-label="Seccions del viatge">
                     <Viaje_Button titulo="Activitats" url="actividades" />
                     <Viaje_Button titulo="Itinerari" url="itinerario" />
                     <Viaje_Button titulo="Despeses" url="gastos" simbolo={simbolo}/>

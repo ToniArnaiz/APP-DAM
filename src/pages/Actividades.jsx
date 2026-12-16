@@ -1,3 +1,5 @@
+import pageStyles from "./PageShared.module.css";
+import sharedStyles from "../components/Shared.module.css";
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { ViajeContext } from "../context/ViajeContext.js";
@@ -24,15 +26,15 @@ export default function Actividades() {
 
     return (
         <>
-            <header className="section-header">
-                <Link className="back-link" to=".." aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
+            <header className={pageStyles["section-header"]}>
+                <Link className={sharedStyles["back-link"]} to=".." aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
                 <h1>{viaje.destino ? `Activitats - ${viaje.destino}` : "Activitats"}</h1>
             </header>
-            <main className="section-main">
-                <button type="button" className="btn-add-travel" onClick={() => setIsFormOpen(true)}>
+            <main className={pageStyles["section-main"]}>
+                <button type="button" className={sharedStyles["btn-add-travel"]} onClick={() => setIsFormOpen(true)}>
                     Nova activitat
                 </button>
-                <div className="section-scroll item-list" role="region" aria-label="Llista d'activitats" tabIndex={0}>
+                <div className={[pageStyles["section-scroll"], pageStyles["item-list"]].join(" ")} role="region" aria-label="Llista d'activitats" tabIndex={0}>
                     {actividades.length ? actividades.map(actividad => (
                         <Actividades_Card
                             simbolo={simbolo}
@@ -40,7 +42,7 @@ export default function Actividades() {
                             actividad={actividad}
                             eliminarActividad={eliminarActividad}
                         />
-                    )) : <p className="empty-state">Aquest viatge encara no té activitats.</p>}
+                    )) : <p className={pageStyles["empty-state"]}>Aquest viatge encara no té activitats.</p>}
                 </div>
             </main>
             {is_form_open && (

@@ -1,0 +1,46 @@
+/* Vianda — CSS Module Itinerario_Chip. */
+.day-chip {
+display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 90px;
+  min-height: 64px;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+  padding: 10px 12px;
+  border: 1px solid #dfe9eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #24353e;
+  box-shadow: 0 2px 5px rgba(22,65,78,.04);
+}
+
+.day-chip span {
+font-size: 14px; font-weight: 800;
+}
+
+.day-chip time {
+font-size: 11px; font-weight: 520;
+}
+
+.day-chip.is-active {
+border-color: #107f9f;
+  background: #147c9f;
+  color: #fff;
+  box-shadow: 0 4px 9px rgba(18,115,146,.22);
+}
+
+.day-chip[aria-pressed="true"] {
+border-color: #107f9f;
+  background: #147c9f;
+  color: #fff;
+  box-shadow: 0 4px 9px rgba(18,115,146,.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+.day-chip {
+transition-duration: .01ms;
+}
+}

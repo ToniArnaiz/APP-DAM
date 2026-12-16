@@ -1,3 +1,4 @@
+import formStyles from "./FormShared.module.css";
 import { useState } from "react";
 
 function Home_Form({ simbolo, add_viaje, setIsViaje_FormOpen }) {
@@ -11,22 +12,22 @@ function Home_Form({ simbolo, add_viaje, setIsViaje_FormOpen }) {
     });
 
     return (
-        <div className="modal-backdrop">
-            <section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="form-travel-title">
-                <div className="modal-heading">
+        <div className={formStyles["modal-backdrop"]}>
+            <section className={formStyles["modal-card"]} role="dialog" aria-modal="true" aria-labelledby="form-travel-title">
+                <div className={formStyles["modal-heading"]}>
                     <div>
-                        <p className="modal-eyebrow">PLANIFICA EL TEU VIATGE</p>
+                        <p className={formStyles["modal-eyebrow"]}>PLANIFICA EL TEU VIATGE</p>
                         <h2 id="form-travel-title">Nou viatge</h2>
                     </div>
                     <button
                         type="button"
-                        className="modal-close"
+                        className={formStyles["modal-close"]}
                         onClick={() => setIsViaje_FormOpen(false)}
                         aria-label="Tancar formulari"
                     >×</button>
                 </div>
-                <form className="form-add-viaje" onSubmit={(event) => event.preventDefault()}>
-                    <label className="form-input input-destino">
+                <form className={formStyles["form-add-viaje"]} onSubmit={(event) => event.preventDefault()}>
+                    <label className={[formStyles["form-input"], "input-destino"].join(" ")}>
                         Destinació
                         <input
                             value={viaje.destino}
@@ -34,7 +35,7 @@ function Home_Form({ simbolo, add_viaje, setIsViaje_FormOpen }) {
                             placeholder="P. ex. Japó"
                         />
                     </label>
-                    <label className="form-input input-titulo">
+                    <label className={[formStyles["form-input"], "input-titulo"].join(" ")}>
                         Títol del viatge
                         <input
                             value={viaje.titulo}
@@ -42,7 +43,7 @@ function Home_Form({ simbolo, add_viaje, setIsViaje_FormOpen }) {
                             placeholder="P. ex. Japó - Tardor 2026"
                         />
                     </label>
-                    <label className="form-input input-budget">
+                    <label className={[formStyles["form-input"], "input-budget"].join(" ")}>
                         Pressupost ({simbolo})
                         <input
                             type="number"
@@ -50,8 +51,8 @@ function Home_Form({ simbolo, add_viaje, setIsViaje_FormOpen }) {
                             onChange={e => setViaje({ ...viaje, presupuesto: parseInt(e.target.value) })}
                         />
                     </label>
-                    <div className="form-date-grid">
-                        <label className="form-input input-start">
+                    <div className={formStyles["form-date-grid"]}>
+                        <label className={[formStyles["form-input"], "input-start"].join(" ")}>
                             Data d'inici
                             <input
                                 type="date"
@@ -59,7 +60,7 @@ function Home_Form({ simbolo, add_viaje, setIsViaje_FormOpen }) {
                                 onChange={e => setViaje({ ...viaje, fecha_inicio: e.target.value })}
                             />
                         </label>
-                        <label className="form-input input-end">
+                        <label className={[formStyles["form-input"], "input-end"].join(" ")}>
                             Data final
                             <input
                                 type="date"
@@ -69,16 +70,16 @@ function Home_Form({ simbolo, add_viaje, setIsViaje_FormOpen }) {
                         </label>
                     </div>
                 </form>
-                <div className="modal-actions">
+                <div className={formStyles["modal-actions"]}>
                     <button
                         type="button"
                         onClick={() => setIsViaje_FormOpen(false)}
-                        className="btn btn-cancel"
+                        className={[formStyles["btn"], formStyles["btn-cancel"]].join(" ")}
                     >Cancel·lar</button>
                     <button
                         type="button"
                         onClick={() => add_viaje(viaje)}
-                        className="btn btn-create"
+                        className={[formStyles["btn"], formStyles["btn-create"]].join(" ")}
                     >Crear viatge</button>
                 </div>
             </section>

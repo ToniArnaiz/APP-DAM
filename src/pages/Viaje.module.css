@@ -1,0 +1,24 @@
+/* Vianda Sprint 3 — Viaje */
+
+.trip-main {
+display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 18px 22px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #f7fbfc;
+  scrollbar-width: thin;
+}
+
+.trip-menu {
+display: grid; gap: 10px;
+}
+
+@media (max-width: 380px) {
+.trip-main {
+padding-inline: 14px;
+}
+}

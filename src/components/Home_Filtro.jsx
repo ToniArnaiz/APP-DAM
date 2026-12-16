@@ -1,3 +1,4 @@
+import styles from './Home_Filtro.module.css';
 const opciones = [
     { valor: "Todos", texto: "Tots" },
     { valor: "Pasados", texto: "Passats" },
@@ -6,11 +7,11 @@ const opciones = [
 
 export default function Home_Filtro({ filtro, onFiltroChange }) {
     return (
-        <div className="filter-tabs" role="group" aria-label="Filtrar viatges">
+        <div className={styles["filter-tabs"]} role="group" aria-label="Filtrar viatges">
             {opciones.map(({ valor, texto }) => (
                 <button
                     key={valor}
-                    className={`filter-tab${filtro === valor ? " is-active" : ""}`}
+                    className={[styles["filter-tab"], filtro === valor ? styles["is-active"] : ""].filter(Boolean).join(" ")}
                     type="button"
                     aria-pressed={filtro === valor}
                     onClick={() => onFiltroChange(valor)}

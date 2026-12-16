@@ -1,0 +1,17 @@
+/* Vianda — CSS Module Itinerario. */
+.day-strip {
+display: flex;
+  flex: 0 0 auto;
+  gap: 9px;
+  width: 100%;
+  padding: 3px 2px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #a6ced7 transparent;
+}
+
+.timeline {
+padding: 11px 1px 18px;
+}
