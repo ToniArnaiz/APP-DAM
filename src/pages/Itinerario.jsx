@@ -1,12 +1,14 @@
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { ViajeContext } from "../context/ViajeContext.js";
+import usePerfil from "../hooks/usePerfil.js";
 import Itinerario_Card from "../components/Itinerario_Card.jsx";
 import Itinerario_Chip from "../components/Itinerario_Chip.jsx";
 import Itinerario_Ficha from "../components/Itinerario_Ficha.jsx";
 
 export default function Itinerario() {
     const { viaje, actividades } = useContext(ViajeContext);
+    const { simbolo } = usePerfil();
     const fechasUnicas = [...new Set(
         actividades.map(actividad => actividad.fecha?.slice(0, 10)).filter(Boolean),
     )].sort();
@@ -64,6 +66,7 @@ export default function Itinerario() {
             </main>
             {isFichaOpen && actividadSeleccionada && (
                 <Itinerario_Ficha
+                    simbolo={simbolo}
                     actividad={actividadSeleccionada}
                     cerrarFicha={() => setIsFichaOpen(false)}
                 />

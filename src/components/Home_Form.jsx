@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Home_Form({ add_viaje, setIsViaje_FormOpen }) {
+function Home_Form({ simbolo, add_viaje, setIsViaje_FormOpen }) {
     const [viaje, setViaje] = useState({
         id: -1,
         destino: "",
@@ -43,7 +43,7 @@ function Home_Form({ add_viaje, setIsViaje_FormOpen }) {
                         />
                     </label>
                     <label className="form-input input-budget">
-                        Pressupost (€)
+                        Pressupost ({simbolo})
                         <input
                             type="number"
                             value={viaje.presupuesto}

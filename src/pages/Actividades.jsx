@@ -1,11 +1,13 @@
 import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { ViajeContext } from "../context/ViajeContext.js";
+import usePerfil from "../hooks/usePerfil.js";
 import Actividades_Card from "../components/Actividades_Card.jsx";
 import Actividades_Form from "../components/Actividades_Form.jsx";
 
 export default function Actividades() {
     const { viaje, actividades, setActividades } = useContext(ViajeContext);
+    const { simbolo } = usePerfil();
     const [is_form_open, setIsFormOpen] = useState(false);
 
     function agregarActividad(actividad) {
@@ -33,6 +35,7 @@ export default function Actividades() {
                 <div className="section-scroll item-list" role="region" aria-label="Llista d'activitats" tabIndex={0}>
                     {actividades.length ? actividades.map(actividad => (
                         <Actividades_Card
+                            simbolo={simbolo}
                             key={actividad.id}
                             actividad={actividad}
                             eliminarActividad={eliminarActividad}

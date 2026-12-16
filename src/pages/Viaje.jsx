@@ -1,11 +1,15 @@
 import { useContext } from "react";
 import { ViajeContext } from "../context/ViajeContext.js";
+import usePerfil from "../hooks/usePerfil.js";
+
 import Viaje_Header from "../components/Viaje_Header.jsx";
 import Viaje_Button from "../components/Viaje_Button.jsx";
 import Viaje_Resum from "../components/Viaje_Resum.jsx";
 
 export function Viaje() {
     const { viaje, actividades, gastos } = useContext(ViajeContext);
+    const { simbolo } = usePerfil();
+
 
     return (
         <>
@@ -19,9 +23,10 @@ export function Viaje() {
                 <nav className="trip-menu" aria-label="Seccions del viatge">
                     <Viaje_Button titulo="Activitats" url="actividades" />
                     <Viaje_Button titulo="Itinerari" url="itinerario" />
-                    <Viaje_Button titulo="Despeses" url="gastos" />
+                    <Viaje_Button titulo="Despeses" url="gastos" simbolo={simbolo}/>
                 </nav>
                 <Viaje_Resum
+                    simbolo={simbolo}
                     actividades={actividades}
                     gastos={gastos}
                     presupuesto={viaje.presupuesto}

@@ -1,9 +1,9 @@
+import { formatearImporte } from "../utils/formatearImporte.js";
 import { useEffect, useState } from "react";
 
-const  formatoImporte = new Intl.NumberFormat("ca-ES", { style: "currency", currency: "EUR" });
 const formatoFecha = new Intl.DateTimeFormat("ca-ES", { dateStyle: "medium", timeStyle: "short" });
 
-export default function Viaje_Resum({ actividades, gastos, presupuesto }) {
+export default function Viaje_Resum({ simbolo, actividades, gastos, presupuesto }) {
     const [ahora, setAhora] = useState(() => Date.now());
 
     useEffect(() => {
@@ -44,7 +44,7 @@ export default function Viaje_Resum({ actividades, gastos, presupuesto }) {
             </div>
             <div className="trip-summary__budget">
                 <h3>Despeses i pressupost</h3>
-                <p><strong>{formatoImporte.format(totalGastado)}</strong> de {formatoImporte.format(limite)}</p>
+                <p><strong>{formatearImporte(totalGastado, simbolo)}</strong> de {formatearImporte(limite, simbolo)}</p>
                 <progress value={Math.max(0, totalGastado)} max={Math.max(1, limite)} aria-label="Pressupost gastat" />
             </div>
         </section>
