@@ -1,4 +1,247 @@
-/* Vianda — CSS Module Perfil. */
-.form-perfil {
-display: grid; gap: 15px;
+/* Vianda — Sprint 3. Estils específics de la pàgina Perfil. */
+
+.screen {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f7fbfc 0%, #ffffff 66%);
+}
+
+.content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 25px 23px 28px;
+    scrollbar-width: thin;
+    scrollbar-color: #bed6db transparent;
+}
+
+.header {
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--color-primary-dark);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.11em;
+}
+
+.header h1 {
+    margin: 0;
+    color: #172a35;
+    font-size: clamp(29px, 7vw, 34px);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+}
+
+.subtitle {
+    max-width: 35ch;
+    margin: 9px 0 0;
+    color: #60737e;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: linear-gradient(110deg, #eaf6f8, #f5fafb);
+    border: 1px solid #dcecef;
+    border-radius: 17px;
+}
+
+.avatar {
+    flex: 0 0 auto;
+    width: 60px;
+    height: 60px;
+    border: 3px solid #fff;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 3px 12px rgba(19, 83, 112, 0.13);
+}
+
+.identityText {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    color: #6a7c86;
+    font-size: 12px;
+}
+
+.identityLabel {
+    color: #14799a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.075em;
+}
+
+.identityText strong {
+    overflow-wrap: anywhere;
+    color: #193444;
+    font-size: 17px;
+    line-height: 1.25;
+}
+
+.panel {
+    padding: 18px;
+    border: 1px solid #e3edef;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 7px 25px rgba(22, 72, 91, 0.06);
+}
+
+.panelHeading {
+    margin-bottom: 19px;
+}
+
+.panelHeading h2 {
+    margin: 0 0 5px;
+    color: #203643;
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.panelHeading p {
+    margin: 0;
+    color: #6b7b84;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.formPerfil {
+    display: grid;
+    gap: 17px;
+}
+
+.nameGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+}
+
+.formPerfil .field {
+    gap: 7px;
+    color: #344d5b;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.formPerfil .field input,
+.formPerfil .field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 12px;
+    border: 1px solid #d8e6e9;
+    border-radius: 11px;
+    background: #fafcfd;
+    color: #1c3441;
+    font-size: 14px;
+    font-weight: 500;
+    transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.formPerfil .field input:focus,
+.formPerfil .field select:focus {
+    border-color: #168dad;
+    outline: 2px solid rgba(22, 141, 173, 0.28);
+    outline-offset: 1px;
+    background: #fff;
+}
+
+.saveButton {
+    display: inline-flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #116e97, #1698b3);
+    box-shadow: 0 6px 15px rgba(15, 110, 150, 0.21);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 750;
+    transition: filter .16s ease, box-shadow .16s ease;
+}
+
+.saveButton:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 8px 18px rgba(15, 110, 150, 0.26);
+}
+
+.saveButton:focus-visible {
+    outline: 3px solid #8cdae7;
+    outline-offset: 3px;
+}
+
+.status {
+    margin: 0;
+    padding: 11px 12px;
+    border: 1px solid #b9dfe5;
+    border-radius: 10px;
+    background: #eff9fa;
+    color: #116b80;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.status:empty {
+    display: none;
+}
+
+.note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 20px 4px 0;
+    color: #697f89;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.note svg {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    color: #5b929f;
+}
+
+@media (min-width: 420px) {
+    .nameGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 350px) {
+    .content {
+        padding: 19px 15px 22px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .identity {
+        gap: 11px;
+        padding: 12px;
+    }
 }
