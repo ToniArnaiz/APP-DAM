@@ -1,3 +1,4 @@
+import formStyles from "../components/FormShared.module.css";
 import styles from "./Perfil.module.css";
 import usePerfil from "../hooks/usePerfil.js";
 import { monedas } from "../data/monedas.js";
@@ -12,22 +13,22 @@ export default function Perfil() {
                 <h1 className={"home-title"}>El meu perfil</h1>
             </div>
             <form className={styles["form-perfil"]} onSubmit={guardarPerfil}>
-                <label className={"form-input"}>
+                <label className={formStyles["form-input"]}>
                     Nom d'usuari
                     <input type="text" name="usuario" autoComplete="username"
                         value={perfil.usuario} onChange={cambiarCampo} />
                 </label>
-                <label className={"form-input"}>
+                <label className={formStyles["form-input"]}>
                     Nom
                     <input type="text" name="nombre" autoComplete="given-name"
                         value={perfil.nombre} onChange={cambiarCampo} />
                 </label>
-                <label className={"form-input"}>
+                <label className={formStyles["form-input"]}>
                     Cognoms
                     <input type="text" name="apellidos" autoComplete="family-name"
                         value={perfil.apellidos} onChange={cambiarCampo} />
                 </label>
-                <label className={"form-input"}>
+                <label className={formStyles["form-input"]}>
                     Moneda
                     <select name="moneda" value={perfil.moneda} onChange={cambiarCampo}>
                         {monedas.map(({ codigo, nombre, simbolo }) => (
