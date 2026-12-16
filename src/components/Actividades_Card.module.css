@@ -1,0 +1,43 @@
+/* Vianda — CSS Module Actividades_Card. */
+.activity-card {
+position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 16px 16px 14px;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.activity-card {
+border-left: 4px solid #24a7b3;
+}
+
+.activity-card__title {
+margin: 0 0 7px;
+  padding-right: 66px;
+  overflow-wrap: anywhere;
+  color: #1a2a34;
+  font-size: 15px;
+  line-height: 1.34;
+  font-weight: 760;
+}
+
+.activity-card__meta {
+margin: 0 0 7px; color: #1783a4; font-size: 12px; font-weight: 700;
+}
+
+.activity-card__description {
+margin: 0 0 9px;
+  color: #596c77;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.activity-card__price {
+margin: 0 0 8px; color: #244b5a; font-size: 13px; font-weight: 800;
+}
+
+.activity-card > :global(.item-delete) {
+position: absolute; top: 13px; right: 12px;
+}
