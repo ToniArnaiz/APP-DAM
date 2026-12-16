@@ -1,0 +1,101 @@
+/* Vianda Sprint 3 — Layout */
+
+.app-shell {
+width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  background: var(--color-surface);
+  box-shadow: 0 0 55px rgba(27, 71, 85, .08);
+}
+
+@media (min-width: 600px) {
+.app-shell {
+margin-top: 32px; margin-bottom: 32px; height: calc(100dvh - 64px); border: 1px solid #e2e9ed; border-radius: 28px; overflow: hidden;
+}
+}
+
+.app-shell {
+overflow: hidden; isolation: isolate;
+}
+
+.app-shell > header {
+flex-shrink: 0;
+}
+
+.app-footer {
+position: relative;
+  z-index: 4;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.bottom-nav {
+display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 73px;
+  padding: 8px 16px calc(9px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #e4ecef;
+  background: #fff;
+  box-shadow: 0 -7px 22px rgba(17, 79, 104, .06);
+}
+
+.bottom-nav__item {
+display: inline-flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 108px;
+  min-height: 54px;
+  padding: 7px 17px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--color-primary-dark);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.15;
+  text-align: center;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+
+.bottom-nav__item svg {
+display: block;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+}
+
+.bottom-nav__item:hover {
+border-color: #d9edf0;
+  background: #eaf6f8;
+  color: #0c7398;
+}
+
+.bottom-nav__item.is-active {
+border-color: #d9edf0;
+  background: #eaf6f8;
+  color: #0c7398;
+}
+
+.bottom-nav__item:active {
+transform: translateY(1px);
+}
+
+.bottom-nav__item:focus-visible {
+outline: 3px solid #8cdae7; outline-offset: 3px;
+}
+
+@media (min-width: 600px) {
+.app-shell {
+margin-inline: auto;
+}
+}

@@ -1,3 +1,4 @@
+import styles from "./Layout.module.css";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
 export default function Layout() {
@@ -7,12 +8,12 @@ export default function Layout() {
     const isPerfil = pathname === "/perfil";
 
     return (
-        <div className="app-shell">
+        <div className={styles["app-shell"]}>
             <Outlet />
-            <footer className="app-footer">
-                <nav className="bottom-nav" aria-label="Navegació principal">
+            <footer className={styles["app-footer"]}>
+                <nav className={styles["bottom-nav"]} aria-label="Navegació principal">
                     <button
-                        className={`bottom-nav__item${isHome ? " is-active" : ""}`}
+                        className={[styles["bottom-nav__item"], isHome ? styles["is-active"] : ""].filter(Boolean).join(" ")}
                         type="button"
                         onClick={() => navigate("/")}
                         aria-current={isHome ? "page" : undefined}
@@ -23,7 +24,7 @@ export default function Layout() {
                         <span>Inici</span>
                     </button>
                     <button
-                        className={`bottom-nav__item${isPerfil ? " is-active" : ""}`}
+                        className={[styles["bottom-nav__item"], isPerfil ? styles["is-active"] : ""].filter(Boolean).join(" ")}
                         type="button"
                         onClick={() => navigate("/perfil")}
                         aria-current={isPerfil ? "page" : undefined}

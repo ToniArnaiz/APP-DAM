@@ -1,3 +1,4 @@
+import styles from "./Viaje_Resum.module.css";
 import { formatearImporte } from "../utils/formatearImporte.js";
 import { useEffect, useState } from "react";
 
@@ -31,9 +32,9 @@ export default function Viaje_Resum({ simbolo, actividades, gastos, presupuesto 
     const limite = Number(presupuesto) || 0;
 
     return (
-        <section className="trip-summary surface-card" aria-label="Resum del viatge">
+        <section className={[styles["trip-summary"], "surface-card"].join(" ")} aria-label="Resum del viatge">
             <h2>Resum del viatge</h2>
-            <div className="trip-summary__upcoming">
+            <div className={styles["trip-summary__upcoming"]}>
                 <h3>Pròxima activitat</h3>
                 {proximaActividad ? (
                     <p>
@@ -42,7 +43,7 @@ export default function Viaje_Resum({ simbolo, actividades, gastos, presupuesto 
                     </p>
                 ) : <p>No hi ha cap activitat pendent.</p>}
             </div>
-            <div className="trip-summary__budget">
+            <div className={styles["trip-summary__budget"]}>
                 <h3>Despeses i pressupost</h3>
                 <p><strong>{formatearImporte(totalGastado, simbolo)}</strong> de {formatearImporte(limite, simbolo)}</p>
                 <progress value={Math.max(0, totalGastado)} max={Math.max(1, limite)} aria-label="Pressupost gastat" />
