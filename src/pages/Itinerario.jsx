@@ -1,15 +1,14 @@
+import { useContext, useState } from "react";
+import { Link } from "react-router-dom";
+import { ViajeContext } from "../context/ViajeContext.js";
 import usePerfil from "../hooks/usePerfil.js";
-import { useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
 import Itinerario_Card from "../components/Itinerario_Card.jsx";
 import Itinerario_Chip from "../components/Itinerario_Chip.jsx";
 import Itinerario_Ficha from "../components/Itinerario_Ficha.jsx";
 
 export default function Itinerario() {
+    const { viaje, actividades } = useContext(ViajeContext);
     const { simbolo } = usePerfil();
-    const { id } = useParams();
-    const { state } = useLocation();
-    const actividades = state?.actividades ?? [];
     const fechasUnicas = [...new Set(
         actividades.map(actividad => actividad.fecha?.slice(0, 10)).filter(Boolean),
     )].sort();
@@ -39,8 +38,8 @@ export default function Itinerario() {
     return (
         <>
             <header className="section-header">
-                <Link className="back-link" to={`/viaje/${id}`} state={{ actividades: state?.actividades }} aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
-                <h1>{state?.destino ? `Itinerari - ${state.destino}` : "Itinerari"}</h1>
+                <Link className="back-link" to=".." aria-label="Tornar al viatge"><span aria-hidden="true">‹</span></Link>
+                <h1>{viaje.destino ? `Itinerari - ${viaje.destino}` : "Itinerari"}</h1>
             </header>
             <main className="section-main">
                 <div className="day-strip" role="group" aria-label="Dies del viatge">
