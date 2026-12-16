@@ -1,3 +1,4 @@
+import styles from "./Perfil.module.css";
 import usePerfil from "../hooks/usePerfil.js";
 import { monedas } from "../data/monedas.js";
 
@@ -5,28 +6,28 @@ export default function Perfil() {
     const { perfil, mensaje, cambiarCampo, guardarPerfil } = usePerfil();
 
     return (
-        <main className="home-main">
-            <div className="home-heading">
-                <p className="eyebrow">Dades personals</p>
-                <h1 className="home-title">El meu perfil</h1>
+        <main className={"home-main"}>
+            <div className={"home-heading"}>
+                <p className={"eyebrow"}>Dades personals</p>
+                <h1 className={"home-title"}>El meu perfil</h1>
             </div>
-            <form className="form-perfil" onSubmit={guardarPerfil}>
-                <label className="form-input">
+            <form className={styles["form-perfil"]} onSubmit={guardarPerfil}>
+                <label className={"form-input"}>
                     Nom d'usuari
                     <input type="text" name="usuario" autoComplete="username"
                         value={perfil.usuario} onChange={cambiarCampo} />
                 </label>
-                <label className="form-input">
+                <label className={"form-input"}>
                     Nom
                     <input type="text" name="nombre" autoComplete="given-name"
                         value={perfil.nombre} onChange={cambiarCampo} />
                 </label>
-                <label className="form-input">
+                <label className={"form-input"}>
                     Cognoms
                     <input type="text" name="apellidos" autoComplete="family-name"
                         value={perfil.apellidos} onChange={cambiarCampo} />
                 </label>
-                <label className="form-input">
+                <label className={"form-input"}>
                     Moneda
                     <select name="moneda" value={perfil.moneda} onChange={cambiarCampo}>
                         {monedas.map(({ codigo, nombre, simbolo }) => (
@@ -36,7 +37,7 @@ export default function Perfil() {
                         ))}
                     </select>
                 </label>
-                <button type="submit" className="btn btn-create">Desa els canvis</button>
+                <button type="submit" className={["btn", "btn-create"].join(" ")}>Desa els canvis</button>
                 <span role="status">{mensaje}</span>
             </form>
         </main>

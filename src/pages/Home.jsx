@@ -1,3 +1,4 @@
+import styles from "./Home.module.css";
 import { Home_Card } from "../components/Home_Card.jsx";
 import Home_Form from "../components/Home_Form.jsx";
 import profile from "../assets/profile.png";
@@ -19,35 +20,35 @@ function Home() {
 
     return (
         <>
-            <header className="home-header">
-                <span className="brand-name">Vianda<span className="brand-dot">.</span></span>
-                <div className="home-profile">
+            <header className={styles["home-header"]}>
+                <span className={styles["brand-name"]}>Vianda<span className={styles["brand-dot"]}>.</span></span>
+                <div className={styles["home-profile"]}>
                     {perfil.usuario.trim() && (
-                        <span className="home-username">{perfil.usuario}</span>
+                        <span className={styles["home-username"]}>{perfil.usuario}</span>
                     )}
-                    <img src={profile} alt="Imatge de perfil" className="profile-image" />
+                    <img src={profile} alt="Imatge de perfil" className={styles["profile-image"]} />
                 </div>
             </header>
 
-            <main className="home-main">
-                <div className="home-heading">
-                    <p className="eyebrow">Organitza la teva pròxima aventura</p>
-                    <h1 className="home-title">Els meus viatges</h1>
+            <main className={"home-main"}>
+                <div className={"home-heading"}>
+                    <p className={"eyebrow"}>Organitza la teva pròxima aventura</p>
+                    <h1 className={"home-title"}>Els meus viatges</h1>
                 </div>
 
                 <button
                     type="button"
                     onClick={() => setIsViaje_FormOpen(true)}
-                    className="btn-add-travel"
+                    className={"btn-add-travel"}
                 >
-                    <span className="btn-add-travel__plus" aria-hidden="true">+</span>
+                    <span className={"btn-add-travel__plus"} aria-hidden="true">+</span>
                     Nou viatge
                 </button>
 
                 <Home_Filtro filtro={filtro} onFiltroChange={setFiltro} />
 
                 <div
-                    className="home-container-viaje-detail"
+                    className={styles["home-container-viaje-detail"]}
                     role="region"
                     aria-label="Llista dels meus viatges, desplaçable verticalment"
                     tabIndex={0}
@@ -62,7 +63,7 @@ function Home() {
                                 />
                             ))
                         :
-                            <p className="empty-state">No hi ha viatges en aquesta categoria.</p>
+                            <p className={"empty-state"}>No hi ha viatges en aquesta categoria.</p>
                     }
                 </div>
             </main>

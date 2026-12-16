@@ -1,0 +1,4 @@
+/* Vianda — CSS Module Perfil. */
+.form-perfil {
+display: grid; gap: 15px;
+}
