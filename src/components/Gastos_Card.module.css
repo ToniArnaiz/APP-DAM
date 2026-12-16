@@ -26,7 +26,7 @@ margin: 0 0 9px;
   overflow-wrap: anywhere;
 }
 
-.expense-card > :global(.item-delete) {
+.expense-card > button:last-child {
 position: absolute; top: 13px; right: 12px;
 }
 

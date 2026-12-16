@@ -38,6 +38,6 @@ margin: 0 0 9px;
 margin: 0 0 8px; color: #244b5a; font-size: 13px; font-weight: 800;
 }
 
-.activity-card > :global(.item-delete) {
+.activity-card > button:last-child {
 position: absolute; top: 13px; right: 12px;
 }
