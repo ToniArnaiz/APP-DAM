@@ -1,6 +1,7 @@
 import sharedStyles from "./Shared.module.css";
 import styles from "./Viaje_Resum.module.css";
 import { formatearImporte } from "../utils/formatearImporte.js";
+import { calcularTotalGastos } from "../utils/calcularTotalGastos.js";
 import { useEffect, useState } from "react";
 
 const formatoFecha = new Intl.DateTimeFormat("ca-ES", { dateStyle: "medium", timeStyle: "short" });
@@ -29,7 +30,7 @@ export default function Viaje_Resum({ simbolo, actividades, gastos, presupuesto 
         }
     }
 
-    const totalGastado = (gastos ?? []).reduce((total, gasto) => total + Number(gasto.precio || 0), 0);
+    const totalGastado = calcularTotalGastos(gastos);
     const limite = Number(presupuesto) || 0;
 
     return (

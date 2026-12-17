@@ -5,6 +5,7 @@ import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { ViajeContext } from "../context/ViajeContext.js";
 import { formatearImporte } from "../utils/formatearImporte.js";
+import { calcularTotalGastos } from "../utils/calcularTotalGastos.js";
 import usePerfil from "../hooks/usePerfil.js";
 import Gastos_Card from "../components/Gastos_Card.jsx";
 import Gastos_Form from "../components/Gastos_Form.jsx";
@@ -13,7 +14,7 @@ export default function Gastos() {
     const { viaje, gastos, setGastos } = useContext(ViajeContext);
     const { simbolo } = usePerfil();
     const [isFormOpen, setIsFormOpen] = useState(false);
-    const totalGastado = gastos.reduce((total, gasto) => total + Number(gasto.precio || 0), 0);
+    const totalGastado = calcularTotalGastos(gastos);
 
     function agregarGasto(gasto) {
         setGastos(lista => {
