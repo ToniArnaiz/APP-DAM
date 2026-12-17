@@ -12,11 +12,11 @@ import { Viaje } from "./pages/Viaje.jsx";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="perfil" element={<Perfil />} />          
+          <Route path="perfil" element={<Perfil />} />
           <Route path="viaje/:id" element={<ViajeProvider />}>
             <Route index element={<Viaje />} />
             <Route path="actividades" element={<Actividades />} />
