@@ -36,7 +36,7 @@ margin: 0; color: var(--color-text); font-size: 26px; line-height: 1.2; font-wei
 }
 
 .modal-close {
-flex: none; display: grid; place-items: center; width: 33px; height: 33px; border: 0; border-radius: 9px; background: #eef5f7; color: #40515c; font-size: 25px; line-height: 1;
+flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 9px; background: #eef5f7; color: #40515c; font-size: 25px; line-height: 1;
 }
 
 .form-add-viaje {
@@ -87,7 +87,7 @@ background: #f3f7f8; border: 1px solid #dde6e9; color: #44535c;
 }
 
 .btn-create {
-background: linear-gradient(110deg, #13719a, #168faf); border: 1px solid transparent; color: white;
+background: linear-gradient(110deg, #13719a, #0f7597); border: 1px solid transparent; color: white;
 }
 
 .btn:hover {
@@ -95,7 +95,7 @@ filter: brightness(.97);
 }
 
 .btn-create:hover {
-filter: brightness(1.08);
+filter: brightness(.94);
 }
 
 @media (max-width: 380px) {

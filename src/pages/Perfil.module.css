@@ -172,7 +172,7 @@
     padding: 12px 18px;
     border: 1px solid transparent;
     border-radius: 12px;
-    background: linear-gradient(110deg, #116e97, #1698b3);
+    background: linear-gradient(110deg, #116e97, #0f7597);
     box-shadow: 0 6px 15px rgba(15, 110, 150, 0.21);
     color: #fff;
     font-size: 14px;
@@ -211,7 +211,7 @@
     align-items: flex-start;
     gap: 9px;
     margin: 20px 4px 0;
-    color: #697f89;
+    color: #516b74;
     font-size: 11px;
     line-height: 1.55;
 }
